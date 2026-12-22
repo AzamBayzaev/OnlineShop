@@ -1,0 +1,9 @@
+﻿using OnlineShop.Application.Helper.interfaces;
+
+namespace OnlineShop.Infrastucture.HashService;
+
+public class HashService : IHashService
+{
+    public string HashPassword(string password) => BCrypt.Net.BCrypt.HashPassword(password);
+    public bool VerifyPassword(string password, string hash) => BCrypt.Net.BCrypt.Verify(password, hash);
+}
