@@ -1,8 +1,8 @@
 ﻿using System.Security.Cryptography;
 using OnlineShop.Application.Helper.interfaces;
 using OnlineShop.Application.Helper.Interfaces;
+using OnlineShop.Application.Helper.Specifications;
 using OnlineShop.Domain.Entities;
-using OnlineShop.Application.HelperSpecifications;
 
 namespace OnlineShop.Infrastucture.Email;
 
