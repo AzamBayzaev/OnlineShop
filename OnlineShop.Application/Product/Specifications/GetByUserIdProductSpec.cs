@@ -6,6 +6,6 @@ public class GetByUserIdProductSpec : Specification<Domain.Entities.Product>
 {
     public GetByUserIdProductSpec(int userId)
     {
-        Query.Where(x => x.UserId == userId);
+        Query.Where(x => x.UserId == userId && x.IsDeleted == false);
     }
 }

@@ -26,8 +26,6 @@ builder.Services.AddOpenApiDocument(options =>
     options.OperationProcessors.Add(new AspNetCoreOperationSecurityScopeProcessor("Bearer"));
 });
 
-
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
