@@ -42,6 +42,9 @@ public static class DependencyInjection
         builder.AddScoped<IEmailService, EmailService>();
         builder.AddScoped<IMimeKitService, MimeKitService>();
         
+        builder.Configure<EmailOption>(configuration.GetSection(EmailOption.SectionName));
+        builder.Configure<JwtOption>(configuration.GetSection(JwtOption.SectionName));
+        
         var jwtKey = configuration["Jwt:SecretKey"]
                      ?? throw new InvalidOperationException("Jwt:SecretKey is not configured");
 
@@ -72,8 +75,7 @@ public static class DependencyInjection
 
         builder.AddAuthorization();
 
-        builder.Configure<EmailOption>(configuration.GetSection(EmailOption.SectionName));
-        builder.Configure<JwtOption>(configuration.GetSection(JwtOption.SectionName));
+        
 
         return builder;
     }
