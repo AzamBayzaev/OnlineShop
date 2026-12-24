@@ -1,6 +1,6 @@
 ﻿using Ardalis.Specification;
 
-namespace OnlineShop.Application.HelperSpecifications;
+namespace OnlineShop.Application.Helper.Specifications;
 
 public class GetByEmailVertificationSpec : Specification<Domain.Entities.Vertification>
 {

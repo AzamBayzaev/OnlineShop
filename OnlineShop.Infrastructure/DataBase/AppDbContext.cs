@@ -14,7 +14,7 @@ public class AppDbContext : DbContext,IAppDbContext
     public DbSet<UserBalance> UserBalances { get; set; }
     public DbSet<UserAddress>  UserAddresses { get; set; }
     public DbSet<ProductAddress>   ProductAddresses { get; set; }
-    
+    public DbSet<Token> Tokens { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -105,6 +105,15 @@ public class AppDbContext : DbContext,IAppDbContext
                 entry.State = EntityState.Modified;
                 entry.Entity.DeletedAt =  DateTime.UtcNow;
             }
+        }
+
+        foreach (var entry in ChangeTracker.Entries<Token>())
+        {
+            if (entry.State == EntityState.Added)
+                entry.Entity.CreatedAt = DateTime.UtcNow;
+
+            if (entry.State == EntityState.Modified)
+                entry.Entity.UpdateAt = DateTime.UtcNow;
         }
         
         return await base.SaveChangesAsync(cancellationToken);

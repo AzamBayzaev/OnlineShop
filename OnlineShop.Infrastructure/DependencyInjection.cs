@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using OnlineShop.Application.Helper.interfaces;
 using OnlineShop.Application.Helper.Interfaces;
+using OnlineShop.Application.JwtToken;
 using OnlineShop.Application.Product;
 using OnlineShop.Application.ProductAddress;
 using OnlineShop.Application.User;
@@ -13,6 +14,7 @@ using OnlineShop.Application.UserBalance;
 using OnlineShop.Infrastucture.DataBase;
 using OnlineShop.Infrastucture.DataBase.Repositories;
 using OnlineShop.Infrastucture.Email;
+using OnlineShop.Infrastucture.HashService;
 using OnlineShop.Infrastucture.JwtToken;
 
 namespace OnlineShop.Infrastucture;
@@ -34,6 +36,7 @@ public static class DependencyInjection
         builder.AddScoped<IUserBalanceRepository, UserBalanceRepository>();
         builder.AddScoped<IUserAddressRepository, UserAddressRepository>();
         builder.AddScoped<IProductAddressRepository, ProductAddressRepository>();
+        builder.AddScoped<ITokenRepository, TokenRepository>();
         
         builder.AddScoped<IUnitOfWork, UnitOfWork>();
         builder.AddScoped<IHashService, HashService.HashService>();
@@ -41,6 +44,8 @@ public static class DependencyInjection
         builder.AddScoped<IAppDbContext, AppDbContext>();
         builder.AddScoped<IEmailService, EmailService>();
         builder.AddScoped<IMimeKitService, MimeKitService>();
+        builder.AddScoped<IRefreshTokenGenerator,RefreshTokenGenerator>();
+        builder.AddScoped<IHashTokenService, HashTokenService>();
         
         builder.Configure<EmailOption>(configuration.GetSection(EmailOption.SectionName));
         builder.Configure<JwtOption>(configuration.GetSection(JwtOption.SectionName));

@@ -11,5 +11,6 @@ public interface IAppDbContext
     DbSet<Domain.Entities.UserBalance>   UserBalances { get; set; }
     DbSet<Domain.Entities.UserAddress>   UserAddresses { get; set; }
     DbSet<Domain.Entities.ProductAddress>   ProductAddresses { get; set; }
+    DbSet<Token> Tokens { get; set; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }
