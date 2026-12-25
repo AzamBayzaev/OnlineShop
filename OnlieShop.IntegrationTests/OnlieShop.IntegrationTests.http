@@ -1,0 +1,6 @@
+@OnlieShop.IntegrationTests_HostAddress = http://localhost:5129
+
+GET {{OnlieShop.IntegrationTests_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
