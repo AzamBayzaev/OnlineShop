@@ -4,17 +4,22 @@ using Xunit;
 
 namespace OnlieShop.IntegrationTest.Common;
 
-public abstract class IntegrationTestBase : IClassFixture<CustomWebApplicationFactory>
+public abstract class IntegrationTestBase
+    : IClassFixture<CustomWebApplicationFactory>, IAsyncLifetime
 {
     protected readonly HttpClient HttpClient;
     protected readonly CustomWebApplicationFactory Factory;
-    
-    public IntegrationTestBase(CustomWebApplicationFactory factory)
+
+    protected IntegrationTestBase(CustomWebApplicationFactory factory)
     {
         Factory = factory;
         HttpClient = factory.CreateClient();
     }
-    
+
+    public Task InitializeAsync() => ResetDatabaseAsync();
+
+    public Task DisposeAsync() => Task.CompletedTask;
+
     protected async Task ResetDatabaseAsync()
     {
         using var scope = Factory.Services.CreateScope();

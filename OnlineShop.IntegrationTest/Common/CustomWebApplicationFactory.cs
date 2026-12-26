@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using OnlineShop.Infrastucture.DataBase;
 
 namespace OnlieShop.IntegrationTest.Common;
@@ -15,30 +16,12 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
         builder.ConfigureServices(services =>
         {
-            var dbOptionsDescriptors = services
-                .Where(d => d.ServiceType == typeof(DbContextOptions<AppDbContext>) ||
-                            d.ServiceType == typeof(DbContextOptions))
-                .ToList();
-
-            foreach (var descriptor in dbOptionsDescriptors)
-            {
-                services.Remove(descriptor);
-            }
-
-            var initializerDescriptors = services
-                .Where(d => d.ServiceType == typeof(IHostedService) &&
-                            d.ImplementationType?.Name.Contains("DatabaseInitializer") == true)
-                .ToList();
-
-            foreach (var descriptor in initializerDescriptors)
-            {
-                services.Remove(descriptor);
-            }
+            services.RemoveAll<DbContextOptions<AppDbContext>>();
+            services.RemoveAll<DbContextOptions>();
+            services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>(); 
 
             services.AddDbContext<AppDbContext>(options =>
-            {
-                options.UseInMemoryDatabase(_dbName);
-            });
+                options.UseInMemoryDatabase(_dbName));
         });
     }
 }
