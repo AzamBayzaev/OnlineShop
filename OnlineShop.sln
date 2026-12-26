@@ -41,6 +41,9 @@ Global
 		{898A520B-F9B4-4E96-A628-23D0828C4687}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{898A520B-F9B4-4E96-A628-23D0828C4687}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{3D418423-D190-46C3-AC4F-DE4567540712} = {07864F70-5D60-4287-B05C-3C1C1FD759BD}
 		{4F863F7F-2E60-4F38-9662-3674CB73D9BA} = {07864F70-5D60-4287-B05C-3C1C1FD759BD}
