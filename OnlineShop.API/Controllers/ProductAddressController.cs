@@ -9,14 +9,14 @@ namespace OnlineShop.Controllers;
 [Route("api/[controller]")]
 public class ProductAddressController(IMediator mediator) : ControllerBase
 {
-    [HttpPost]
+    [HttpPost("Create")]
     public async Task<IActionResult> CreateProductAddress([FromBody] CreateProductAddressCommand request,CancellationToken ct)
     {
         var result = await mediator.Send(request, ct);
         return Ok(result);
     }
 
-    [HttpPatch]
+    [HttpPatch("Update")]
     public async Task<IActionResult> UpdateProductAddress([FromBody] UpdateProductAddressCommand request, CancellationToken ct)
     {
         var result = await mediator.Send(request, ct);

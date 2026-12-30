@@ -4,8 +4,7 @@ using Xunit;
 
 namespace OnlieShop.IntegrationTest.Common;
 
-public abstract class IntegrationTestBase
-    : IClassFixture<CustomWebApplicationFactory>, IAsyncLifetime
+public abstract class IntegrationTestBase : IClassFixture<CustomWebApplicationFactory>, IAsyncLifetime
 {
     protected readonly HttpClient HttpClient;
     protected readonly CustomWebApplicationFactory Factory;

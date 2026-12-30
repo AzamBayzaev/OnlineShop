@@ -11,7 +11,7 @@ namespace OnlineShop.Controllers;
 public class UserBalanceController(IMediator mediator) : ControllerBase
 {
     [Authorize]
-    [HttpPost]
+    [HttpPost("AddUserBalance")]
     public async Task<IActionResult> CreateUserBalance([FromBody] DepositUserBalanceCommand request,CancellationToken ct)
     {
         var result = await mediator.Send(request,ct);
@@ -20,7 +20,7 @@ public class UserBalanceController(IMediator mediator) : ControllerBase
 
     [Authorize]
     [HttpGet("GetUserBalance")]
-    public async Task<IActionResult> GetUserBalance([FromQuery] GetUserBalanceByUserNameQuery request, CancellationToken ct)
+    public async Task<IActionResult> GetUserBalance(GetUserBalanceByUserNameQuery request, CancellationToken ct)
     {
         var result = await mediator.Send(request,ct);
         return Ok(result);

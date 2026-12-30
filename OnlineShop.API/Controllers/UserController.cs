@@ -105,7 +105,7 @@ public class UserController(IMediator mediator) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("GetUserById/{id}")] 
+    [HttpGet("GetUserById")] 
     public async Task<ActionResult<UserDto>> GetUserById([FromQuery] GetByIdUserQuery request, CancellationToken ct)
     {
         var result = await mediator.Send(request, ct);
